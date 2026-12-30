@@ -393,6 +393,8 @@ if [ "$USES_IMMORTAL_LUCI" != "true" ]; then
   fi
 fi
 
+bash "$GITHUB_WORKSPACE/diy-custom.sh"
+
 echo "=========================================="
 echo "diy-part1.sh 完成"
 echo "=========================================="
