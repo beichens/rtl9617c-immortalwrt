@@ -1,0 +1,8 @@
+# daeuniverse OpenWrt apk feed（honk / luci-app-honk）
+# ImmortalWrt 内核自带 BTF，无需 kmods 源；honk 是用户态静态二进制，只需 packages 源
+# 架构固定 aarch64_cortex-a53，与 CONFIG_TARGET_ARCH_PACKAGES 一致
+# 25.12 = 该 feed 唯一受支持分支（要求内核 6.12+，本固件 6.18 满足；24.10 不支持）
+# 本固件为 ImmortalWrt snapshots，DISTRIB_RELEASE=SNAPSHOT，
+#   不能照抄官方的 cut -d. -f1-2 公式（会拼出 .../SNAPSHOT/... 而 404），故固定 25.12
+# 放在 customfeeds.list 而非 distfeeds.list：后者由构建生成、sysupgrade 会重建覆盖
+@daeuniverse https://openwrt.daeuniverse.org/25.12/packages/aarch64_cortex-a53/packages.adb

@@ -1,0 +1,16 @@
+#!/bin/sh
+[ "$ACTION" = "ifup" ] && [ "$INTERFACE" = "wan" ] || exit 0
+(
+  sleep 5
+  apk update || exit 1
+  apk add honk@daeuniverse luci-app-honk@daeuniverse || exit 1
+  uci set honk.config.enabled=1
+  uci commit honk
+  /etc/init.d/honk enable
+  /etc/init.d/honk start
+  sleep 3
+  apk info -e honk luci-app-honk || exit 1
+  pidof honk-core >/dev/null || exit 1
+  rm -f /etc/hotplug.d/iface/99-honk
+) &
+exit 0
